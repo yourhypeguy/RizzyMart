@@ -5,10 +5,11 @@
         <a class="viewAll" routerLink="/kids-main-page">View All ></a>
     </div>
      <div class="foodContainer">
-        <div class="foodC0N2" *ngFor="let i of [1,2,3,4,5,6]">
-            <div class="product-placeholder"></div>
-        </div>
-     </div>
+        <app-food-items
+            *ngFor="let product of products"
+            [product]="product">
+        </app-food-items>
+    </div>
     
 
 </div>

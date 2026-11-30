@@ -111,3 +111,15 @@
   padding: 15px 10px;
 }
 
+.food-mainPage-content-header li {
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.food-mainPage-content-header li.active {
+    background-color: #f58220;
+    color: white;
+    border-radius: 8px;
+    padding: 5px 10px;
+}
+
