@@ -1,21 +1,20 @@
 import { Component, signal, OnInit, OnDestroy, NgZone, Inject } from '@angular/core';
 import { CommonModule,isPlatformBrowser } from '@angular/common';  
 import { PLATFORM_ID } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
+import { Product } from '../../services/product';
+import { Product as ProductModel } from '../../models/product';
+import { Cart } from '../../services/cart';
 
 @Component({
   selector: 'app-best-selling-container',
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, ],
   templateUrl: './best-selling-container.html',
   styleUrl: './best-selling-container.css',
 })
 export class BestSellingContainer implements OnInit, OnDestroy {
   //list of products
-products = [
-  {image: 'assets/25kg_kingsOil.png', name: ' Kings-Oil "25L"', price: 70000},
-  {image: 'assets/royal-stalion-rice.png', name: ' Royal-Stallion Rice "25kg"', price: 40000},
-  {image: 'assets/rose-carla-tissue-single.png', name: ' Rose Carla Tissue "Single"', price: 1000},
-];
+products: ProductModel[] = [];
 
 //track which product is showing
 currentIndex = signal(0);
@@ -23,10 +22,22 @@ currentIndex = signal(0);
 //interval reference (IMPORTANT FOR STOPPING MEMORY LEAKS)
 intervalId: any;
 
-constructor(private ngZone: NgZone, @Inject(PLATFORM_ID) private platformId: Object) {}
+constructor(private ngZone: NgZone, @Inject(PLATFORM_ID) private platformId: Object, private productService: Product, private router: Router,private cartService: Cart) {}
 
 ngOnInit() {
-  this.startAutoSlide();
+  this.productService.getBestSellers().subscribe({
+    next: (products) => {
+      this.products = products;
+      console.log('Best Selling Products:', products);
+
+      if (this.products.length > 0) {
+        this.startAutoSlide();
+      }
+    },
+    error: (error) => {
+      console.error('Failed to fetch products:', error);
+    }
+  });
 }
 
 ngOnDestroy() {
@@ -52,6 +63,18 @@ this.currentIndex.update(i => (i + 1) % this.products.length);
 //arrow to previous product
 prevProduct() {
   this.currentIndex.update(i => (i - 1 + this.products.length) % this.products.length); 
+}
+
+openProduct() {
+  const selectedProduct = this.products[this.currentIndex()];
+
+  this.router.navigate(['/product-page', selectedProduct._id]);
+}
+
+addToCart() {
+  const selectedProduct = this.products[this.currentIndex()];
+
+  this.cartService.addToCart(selectedProduct);
 }
 
 

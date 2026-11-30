@@ -15,7 +15,7 @@ import { Product } from '../../services/product';
 })
 export class FoodMainPage implements OnInit {
   ngOnInit() {
-  this.productService.getProducts().subscribe(products => {
+  this.productService.getProducts('Food').subscribe(products => {
     this.products = products;
 
     this.cdr.markForCheck();
@@ -31,9 +31,38 @@ export class FoodMainPage implements OnInit {
 ) {}
 
   goBack() {
+  if (this.subcategoryHistory.length > 0) {
+    this.selectedSubcategory = this.subcategoryHistory.pop()!;
+  } else {
     this.location.back();
   }
+}
 
   products: ProductModel[] = [];
 
+  selectedSubcategory: string | null = null;
+
+  subcategoryHistory: (string | null)[] = [];
+
+get filteredProducts(): ProductModel[] {
+  if (!this.selectedSubcategory) {
+    return this.products;
+  }
+
+  return this.products.filter(
+    product => product.subcategory === this.selectedSubcategory
+  );
+}
+
+selectSubcategory(subcategory: string) {
+
+  // Ignore clicks on the already selected category
+  if (this.selectedSubcategory === subcategory) {
+    return;
+  }
+
+  this.subcategoryHistory.push(this.selectedSubcategory);
+
+  this.selectedSubcategory = subcategory;
+}
 }

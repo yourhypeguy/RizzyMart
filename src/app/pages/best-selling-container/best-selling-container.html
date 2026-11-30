@@ -9,10 +9,9 @@
 
     <!-- Product display -->
     <div class="product" >  
-     <div class="product-img-con">
+     <div class="product-img-con" (click)="openProduct()">
        <img class="product-img"
-        [src]="products[currentIndex()].image" 
-        alt="Product image"
+        [src]="'./assets/' + products[currentIndex()].image"
       />
       <span><img class="hot-deal-badge" src="./assets/hot-deal.png" alt="Hot Deal"></span>
      </div>
@@ -25,7 +24,9 @@
         </div>
 
         <div class="ATR-section">
-          <button class="ATR-btn">Add to Cart <span style="font-weight: bolder;">+</span></button>
+         <button class="ATR-btn" (click)="addToCart()">
+              Add to Cart <span style="font-weight: bolder;">+</span>
+          </button>
         </div>
     </div>
      
@@ -35,9 +36,9 @@
       <!-- Left arrow -->
     <button class="arrow left, left-arrow" (click)="prevProduct()">‹</button>
 
-      <p class="name">
+      <p class="name" (click)="openProduct()">
         {{ products[currentIndex()].name }}
-      </p>
+     </p>
 
        <!-- Right arrow -->
     <button class="arrow right, right-arrow" (click)="nextProduct()">›</button>

@@ -11,20 +11,38 @@
 
             <div class="top-section">
 
-               <div class="featured-product">
-                 <app-food-items
-                    *ngIf="products.length > 0"
-                    [product]="products[0]">
-                 </app-food-items>
-               </div>
+              <div class="featured-product" *ngIf="filteredProducts.length > 0">
+                <app-food-items
+                    [product]="filteredProducts[0]">
+                </app-food-items>
+            </div>
 
 
                 <div class="food-mainPage-content-header">
                     <ul>
-                        <li>Can-Food</li>
-                        <li>Food-items</li>
-                        <li>Drinks</li>
-                        <li>Baby-food</li>
+                        <li
+                            [class.active]="selectedSubcategory === 'Canned Food'"
+                            (click)="selectSubcategory('Canned Food')">
+                            Can-Food
+                        </li>
+
+                        <li
+                            [class.active]="selectedSubcategory === 'Food Item'"
+                            (click)="selectSubcategory('Food Item')">
+                            Food-items
+                        </li>
+
+                        <li
+                            [class.active]="selectedSubcategory === 'Drinks'"
+                            (click)="selectSubcategory('Drinks')">
+                            Drinks
+                        </li>
+
+                        <li
+                            [class.active]="selectedSubcategory === 'Baby Food'"
+                            (click)="selectSubcategory('Baby Food')">
+                            Baby-food
+                        </li>
                     </ul>
                 </div>
 
@@ -32,7 +50,7 @@
 
             <div class="product-grid">
                 <app-food-items
-                    *ngFor="let product of products.slice(1)"
+                   *ngFor="let product of filteredProducts.slice(1)"
                     [product]="product">
                 </app-food-items>
             </div>

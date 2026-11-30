@@ -17,7 +17,7 @@ export class FoodHomePage implements OnInit {
   constructor(private productService: Product) {}
 
   ngOnInit() {
-    this.productService.getProducts().subscribe(products => {
+    this.productService.getProducts('Food').subscribe(products => {
       this.products = products;
     });
   }

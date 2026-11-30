@@ -8,8 +8,16 @@ import { Product as ProductModel } from '../models/product';
 export class Product {
   private apiUrl = 'http://localhost:3000/products';
    constructor(private http: HttpClient) {}
-   getProducts() {
-  return this.http.get<ProductModel[]>(this.apiUrl + '?category=Food');
+getProducts(category: string) {
+  return this.http.get<ProductModel[]>(this.apiUrl + '?category=' + category);
+}
+
+getAllProducts() {
+  return this.http.get<ProductModel[]>(this.apiUrl);
+}
+
+getBestSellers() {
+  return this.http.get<ProductModel[]>(`${this.apiUrl}/best-sellers`);
 }
 
 getProductById(id: string) {
