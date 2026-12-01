@@ -1,37 +1,57 @@
+
 <div class="food-mainPage-container">
     <div class="food-header">
-        <img class="back-btn" (click)="goBack()"  src="./assets/back-btn.png" alt="back-btn">
+        <img class="back-btn" (click)="goBack()" src="./assets/back-btn.png" alt="back-btn">
 
         <h1>For kids</h1>
     </div>
 
     <div class="foodCON">
-        
-        <div class="food-mainPage-content" >
+        <div class="food-mainPage-content">
 
             <div class="top-section">
 
-               <div class="featured-product">
-                 <div class="product-placeholder"></div>
-               </div>
-
+                <div class="featured-product" *ngIf="filteredProducts.length > 0">
+                    <app-food-items [product]="filteredProducts[0]"></app-food-items>
+                </div>
 
                 <div class="food-mainPage-content-header">
                     <ul>
-                        <li>Baby Food</li>
-                        <li>Kids Drinks</li>
-                        <li>Biscuits</li>
-                        <li>Diapers</li>
+                        <li
+                            [class.active]="selectedSubcategory === 'Baby Food'"
+                            (click)="selectSubcategory('Baby Food')">
+                            Baby Food
+                        </li>
+
+                        <li
+                            [class.active]="selectedSubcategory === 'Kids Drink'"
+                            (click)="selectSubcategory('Kids Drink')">
+                            Kids Drinks
+                        </li>
+
+                        <li
+                            [class.active]="selectedSubcategory === 'Biscuits'"
+                            (click)="selectSubcategory('Biscuits')">
+                            Biscuits
+                        </li>
+
+                        <li
+                            [class.active]="selectedSubcategory === 'Diapers'"
+                            (click)="selectSubcategory('Diapers')">
+                            Diapers
+                        </li>
                     </ul>
                 </div>
 
             </div>
 
-            <div class="product-placeholder"
-                *ngFor="let item of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]">
+            <div class="product-grid">
+                <app-food-items
+                    *ngFor="let product of filteredProducts.slice(1)"
+                    [product]="product">
+                </app-food-items>
             </div>
 
+        </div>
     </div>
-
 </div>
-
